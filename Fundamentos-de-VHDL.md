@@ -145,6 +145,16 @@ end behavioral_model;
 
 **3. Estructural Modeling**:
 
+Para conectar los componentes entre sí se usan señales internas, siguiendo la siguiente sntaxis:
+
+```vhdl
+xxxxx
+```
+
+La siguiente figura resalta en rojo las conexiones (señales) definidas como internas con sus respectivos nombres.
+
+![structural_ejemplo](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/structural_example.jpg)
+
 ```vhdl
 ------------------ and_module -------------------
 library ieee;
