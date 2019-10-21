@@ -36,4 +36,31 @@ statement 3
 end architecture_name;
 ```
 
+### Ejemplo ###
+
+Empleando VHDL describa el siguiente circuito:
+
+![example](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/first_example.jpg)
+
+**Solución**: A continuación se muestra el archivo VHDL asociado al circuito:
+
+```vhdl
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity first_system is
+  port(
+         in1 : in std_logic;
+         in2 : in std_logic;
+         out1 : out std_logic;
+         out2 : out std_logic
+      );
+end first_system;
+
+architecture dataflow_model of first_system is
+begin
+  out1 <= (in1 and in2) xor (in1 or in2);
+  out2 <= not in1;
+end dataflow_model;
+```
 
