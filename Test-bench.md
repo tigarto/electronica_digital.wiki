@@ -33,8 +33,8 @@ begin
   s <= x xor y xor cin;
   x_y <= x and y;
   x_ci <= x and ci;
-  y_ci <= y and cin;
-  cout <= x_y or x_cin or y_cin;
+  y_ci <= y and ci;
+  cout <= x_y or x_ci or y_ci;
 end data_flow;
 ```
 
