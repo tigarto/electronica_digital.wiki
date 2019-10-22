@@ -5,6 +5,39 @@ Es un modelo VHDL que genera señales estimulo para testear un circuito digital 
 Haciendo uso de VHDL describa un sumador completo.
 
 
+```vhdl
+--------------------------------------------
+-- Module Name: full_adder_dataflow
+--------------------------------------------
+
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+Entity full_adder Is
+port (
+       x : in STD_LOGIC;
+       y : in STD_LOGIC;
+       ci : in STD_LOGIC;
+       s : out STD_LOGIC;
+       co: out STD_LOGIC
+      );
+end full_adder;
+
+Architecture data_flow of full_adder Is
+
+Signal x_y : STD_LOGIC;
+Signal x_ci : STD_LOGIC;
+Signal y_ci : STD_LOGIC;
+
+begin        
+  s <= x xor y xor cin;
+  x_y <= x and y;
+  x_ci <= x and ci;
+  y_cin <= y and cin;
+        cout <= x_y or x_cin or y_cin;
+end behavior;
+```
+
 
 
 ## Structure of a VHDL Testbench File ##
