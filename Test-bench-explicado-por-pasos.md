@@ -1,6 +1,20 @@
-1. Realizar el diseño en VHDL.
+# Test Bench por pasos #
+
+```vhdl
+--forma general de un test bench
+```
+
+Para realizar un test bench con el fin de verificar el correcto funcionamiento de un diseño se siguen los siguientes pasos:
+
+1. **Realizar el diseño en VHDL**: La descripción de la entidad define los puertos de entrada y salida que tendrá el diseño. Para el caso, supongase que se definio la entidad mostrada en la siguiente figura:
 
 ![entity1](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/first_system_entity.jpg)
+
+Teniendo en cuenta esto, se define la arquitectura la cual describe como funciona la entidad. Estructuralmente, el diseño anterior se muestra en la siguiente figura:
+
+![entity2](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/first_system_entity_description.jpg)
+
+Empleando el lenguaje VHDL el codigo (first_system.vhd) para el diseño se muestra a continuación.
 
 ```vhdl
 library ieee;
@@ -22,7 +36,6 @@ begin
 end dataflow_model;
 ```
 
-![entity2](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/first_system_entity_description.jpg)
 
 
 2. Incluir el diseño previamente hecho en una entidad sin puertos (test bench).
