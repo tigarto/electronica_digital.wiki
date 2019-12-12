@@ -20,11 +20,6 @@ Empleando el lenguaje VHDL el codigo (first_system.vhd) para el diseño se muest
 library ieee;
 use ieee.std_logic_1164.all;
 
-library IEEE;
-use IEEE.STD_LOGIC_1164.ALL;
-use IEEE.STD_LOGIC_ARITH.ALL;
-use IEEE.STD_LOGIC_UNSIGNED.ALL;
-
 entity first_system is
 port(
       in1 : in std_logic;
@@ -195,5 +190,92 @@ begin
     wait for T;                         -- 40 ns
     wait;
   end process stimulus;
-  
 end behavior;
+```
+
+## Resultado final ##
+
+Despues de codificar todo se tendrán para el caso, los siguientes dos archivos:
+
+**Archivo 1 - Diseño**: first_system.vhd
+
+```vhdl
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity first_system is
+port(
+      in1 : in std_logic;
+      in2 : in std_logic;
+      out1 : out std_logic;
+      out2 : out std_logic
+    );
+end first_system;
+
+architecture dataflow_model of first_system is
+begin
+  out1 <= (in1 and in2) xor (in1 or in2);
+  out2 <= not in1;
+end dataflow_model;
+```
+
+**Archivo 2 - Test bench **: first_system_tb.vhd
+
+```vhdl
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.std_logic_arith.all;
+use ieee.std_logic_unsigned.all;
+
+entity first_system_tb is
+end first_system_tb;
+
+architecture behavior of first_system_tb is
+
+-- Inclusion del diseño
+component first_system is
+port(
+      in1 : in std_logic;
+      in2 : in std_logic;
+      out1 : out std_logic;
+      out2 : out std_logic
+    );
+end component;
+
+-- Agregando señales
+
+-- Señales que se conectaran a las entradas.
+signal in1_sig 	    : STD_LOGIC := '0';
+signal in2_sig 	    : STD_LOGIC := '0';
+
+-- Señales que se conectaran a las salidas.
+signal out1_sig     : STD_LOGIC;
+signal out2_sig     : STD_LOGIC;
+
+begin
+
+  -- Agregando la unidad a testear y conectandola con las señales (previamente definidas)
+  DUT: first_system PORT MAP (
+         in1 => in1_sig,
+	 in2 => in2_sig,
+         out1 => out1_sig,
+	 out2 => out2_sig
+       );
+  stimulus: process
+  constant T: time := 20 ns;
+  begin
+    -- Asignacion manual de estimulos
+    in1_sig <= '0'; in2_sig <= '0';	-- in1_sig,in2_sig = '0','0'
+    wait for T;                         -- 10 ns
+    in2_sig <= '1';	                -- in1_sig,in2_sig = '0','1'
+    wait for T;                         -- 20 ns
+    in1_sig <= '1'; in2_sig <= '0';     -- in1_sig,in2_sig = '1','0'
+    wait for T;                         -- 30 ns
+    in2_sig <= '1';	                -- in1_sig,in2_sig = '1','1'
+    wait for T;                         -- 40 ns
+    wait;
+  end process stimulus;
+end behavior;
+```  
+
+
