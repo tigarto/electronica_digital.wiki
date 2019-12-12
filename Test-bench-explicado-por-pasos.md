@@ -278,4 +278,12 @@ begin
 end behavior;
 ```  
 
+Para simular el codigo anterior se empleo [ghdl](http://ghdl.free.fr/). Los comandos aplicados para tal fin fueron:
+
+```bash
+ghdl -a --ieee=synopsys first_system.vhd
+ghdl -a --ieee=synopsys first_system_tb.vhd
+ghdl -r --ieee=synopsys first_system_tb --vcd=first_system_tb_results.vcd 
+gtkwave first_system_tb_results.vcd 
+```
 
