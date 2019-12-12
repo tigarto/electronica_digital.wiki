@@ -35,3 +35,5 @@ A continuación se muestran los pasos basicos para realizar un test bench de man
 2. Incluir el diseño previamente hecho en una entidad sin puertos (test bench).
 3. Declarar las señales a las cuales irá conectadas cada uno de los puertos del diseño a evaluar.
 4. Asignar los estimulos de entrada al diseño por medio de las señales conectadas a los puertos de este.
+
+Aclaremos lo anterior con un ejemplo.
