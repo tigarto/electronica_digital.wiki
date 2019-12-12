@@ -20,6 +20,11 @@ Empleando el lenguaje VHDL el codigo (first_system.vhd) para el diseño se muest
 library ieee;
 use ieee.std_logic_1164.all;
 
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.STD_LOGIC_ARITH.ALL;
+use IEEE.STD_LOGIC_UNSIGNED.ALL;
+
 entity first_system is
 port(
       in1 : in std_logic;
@@ -42,7 +47,30 @@ end dataflow_model;
 
 El código VHDL relacionado se muestra a continuación:
 
+```vhdl
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.std_logic_arith.all;
+use ieee.std_logic_unsigned.all;
 
+entity first_system_tb is
+end first_system;
+
+architecture behavior of first_system_tb is
+
+-- Inclusion del diseño
+component first_system is
+port(
+      in1 : in std_logic;
+      in2 : in std_logic;
+      out1 : out std_logic;
+      out2 : out std_logic
+    );
+end component;
+
+begin
+  
+end behavior;
 
 3. Declarar las señales a las cuales irá conectadas cada uno de los puertos del diseño a evaluar.
 
