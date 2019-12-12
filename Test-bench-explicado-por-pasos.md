@@ -54,7 +54,7 @@ use ieee.std_logic_arith.all;
 use ieee.std_logic_unsigned.all;
 
 entity first_system_tb is
-end first_system;
+end first_system_tb;
 
 architecture behavior of first_system_tb is
 
@@ -69,13 +69,62 @@ port(
 end component;
 
 begin
-  
+  -- Continuara... 
 end behavior;
 
-3. Declarar las señales a las cuales irá conectadas cada uno de los puertos del diseño a evaluar.
+```
+
+3. **Declarar las señales a las cuales irá conectadas cada uno de los puertos del diseño a evaluar**: Aqui se instancia el componente a probar (DTU) mediante un port map conectandolo a las señales definidas para pasar los estimulos. La siguiente figura resalta este paso:
 
 ![tb2](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/first_system_tb2.jpg)
 
+El siguiente fragmento de código VHDL muestra lo que se agrega al código del paso 2 para hacer esta tarea:
+
+```vhdl
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.std_logic_arith.all;
+use ieee.std_logic_unsigned.all;
+
+entity first_system_tb is
+end first_system_tb;
+
+architecture behavior of first_system_tb is
+
+-- Inclusion del diseño
+component first_system is
+port(
+      in1 : in std_logic;
+      in2 : in std_logic;
+      out1 : out std_logic;
+      out2 : out std_logic
+    );
+end component;
+
+-- Agregando señales
+
+-- Señales que se conectaran a las entradas.
+signal in1_sig 	    : STD_LOGIC := '0';
+signal in2_sig 	    : STD_LOGIC := '0';
+
+-- Señales que se conectaran a las salidas.
+signal out1_sig     : STD_LOGIC;
+signal out2_sig     : STD_LOGIC;
+
+begin
+
+  -- Agregando la unidad a testear y conectandola con las señales (previamente definidas)
+  DUT: first_system PORT MAP (
+         in1 => in1_sig,
+	 in2 => in2_sig,
+         out1 => out1_sig,
+	 out2 => out2_sig
+       );
+  -- Continuara...
+  
+end behavior;
+
+```
 
 4. Asignar los estimulos de entrada al diseño por medio de las señales conectadas a los puertos de este.
 
