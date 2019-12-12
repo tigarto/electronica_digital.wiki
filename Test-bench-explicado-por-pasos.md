@@ -139,4 +139,52 @@ Teiendo en cuenta que como se tienen 2 entradas (in1 e in2) existen 4 posibles c
 | 1      | 0       |
 | 1      | 1       |
 
-Finalmente el código VHDL ya terminado se muestra a continuación
+Finalmente el código VHDL ya terminado se muestra a continuación:
+
+```vhdl
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.std_logic_arith.all;
+use ieee.std_logic_unsigned.all;
+
+entity first_system_tb is
+end first_system_tb;
+
+architecture behavior of first_system_tb is
+
+-- Inclusion del diseño
+component first_system is
+port(
+      in1 : in std_logic;
+      in2 : in std_logic;
+      out1 : out std_logic;
+      out2 : out std_logic
+    );
+end component;
+
+-- Agregando señales
+
+-- Señales que se conectaran a las entradas.
+signal in1_sig 	    : STD_LOGIC := '0';
+signal in2_sig 	    : STD_LOGIC := '0';
+
+-- Señales que se conectaran a las salidas.
+signal out1_sig     : STD_LOGIC;
+signal out2_sig     : STD_LOGIC;
+
+begin
+
+  -- Agregando la unidad a testear y conectandola con las señales (previamente definidas)
+  DUT: first_system PORT MAP (
+         in1 => in1_sig,
+	 in2 => in2_sig,
+         out1 => out1_sig,
+	 out2 => out2_sig
+       );
+  stimulus: process
+
+  begin
+  
+  end process stimulus;
+  
+end behavior;
