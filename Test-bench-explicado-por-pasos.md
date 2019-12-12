@@ -36,11 +36,13 @@ begin
 end dataflow_model;
 ```
 
-
-
-2. Incluir el diseño previamente hecho en una entidad sin puertos (test bench).
+2. **Incluir el diseño previamente hecho en una entidad sin puertos (test bench)**: En este paso define la entidad asociada al test bench y se incluye el diseño empleando la sentencia componente. Asumiendo que el archivo VHDL para el test bench se llama para este caso first_system_tb.vhd, la siguiente figura representa esta acción:
 
 ![tb1](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/first_system_tb_1.jpg)
+
+El código VHDL relacionado se muestra a continuación:
+
+
 
 3. Declarar las señales a las cuales irá conectadas cada uno de los puertos del diseño a evaluar.
 
