@@ -182,9 +182,18 @@ begin
 	 out2 => out2_sig
        );
   stimulus: process
-
+  constant T: time := 20 ns;
   begin
-  
+    -- Asignacion manual de estimulos
+    in1_sig <= '0'; in2_sig <= '0';	-- in1_sig,in2_sig = '0','0'
+    wait for T;                         -- 10 ns
+    in2_sig <= '1';	                -- in1_sig,in2_sig = '0','1'
+    wait for T;                         -- 20 ns
+    in1_sig <= '1'; in2_sig <= '0';     -- in1_sig,in2_sig = '1','0'
+    wait for T;                         -- 30 ns
+    in2_sig <= '1';	                -- in1_sig,in2_sig = '1','1'
+    wait for T;                         -- 40 ns
+    wait;
   end process stimulus;
   
 end behavior;
