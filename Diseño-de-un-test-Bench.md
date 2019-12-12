@@ -1,7 +1,7 @@
 # Test bench #
 Es una entidad VHDL que aplica un estimulo (señales de entrada) para verificar un diseño (DUT: Design Under Test). Opcionalmente, además de verificar el diseño, puede verificar las salidas esperadas.
 
-Simple Testbench Anatomy
+## Estructura general de un test bench simple ##
 
 ```vhdl
 ENTITY my_entity_tb IS
@@ -29,3 +29,9 @@ BEGIN
 END behavioral;
 ```
 
+## Diseño de un test bench ##
+A continuación se muestran los pasos basicos para realizar un test bench de manera general:
+1. Realizar el diseño en VHDL.
+2. Incluir el diseño previamente hecho en una entidad sin puertos (test bench).
+3. Declarar las señales a las cuales irá conectadas cada uno de los puertos del diseño a evaluar.
+4. Asignar los estimulos de entrada al diseño por medio de las señales conectadas a los puertos de este.
