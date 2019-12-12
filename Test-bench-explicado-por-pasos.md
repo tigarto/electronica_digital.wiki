@@ -126,6 +126,17 @@ end behavior;
 
 ```
 
-4. Asignar los estimulos de entrada al diseño por medio de las señales conectadas a los puertos de este.
+4. **Asignar los estimulos de entrada al diseño por medio de las señales conectadas a los puertos de este**: Los estimulos son aplicados a la DUT por medio de las señales que se conectaron a las entradas de esta. Para generar las señales se crea un proceso; en este lo que se hace es generar una forma de onda que representa las diferentes combinaciones de entrada para validar el correcto funcionamiento del diseño. La siguiente figura ilustra esto:
 
 ![tb3](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/first_system_tb3.jpg)
+
+Teiendo en cuenta que como se tienen 2 entradas (in1 e in2) existen 4 posibles combinaciones las cuales se muestran en la siguiente tabla. 
+
+| in1      | in2 |
+| -------- | -------- |
+| 0      | 0       |
+| 0      | 1       |
+| 1      | 0       |
+| 1      | 1       |
+
+Finalmente el código VHDL ya terminado se muestra a continuación
