@@ -286,4 +286,6 @@ ghdl -a --ieee=synopsys first_system_tb.vhd
 ghdl -r --ieee=synopsys first_system_tb --vcd=first_system_tb_results.vcd 
 gtkwave first_system_tb_results.vcd 
 ```
+La forma de onda para las señales de entrada y salida se muestra a continuación:
 
+![waveforms_first_system](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/waveform_first_system_tb.jpg)
