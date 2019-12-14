@@ -15,4 +15,6 @@
 
 ### Circuito digital ###
 
+![digital adder circuit](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/full_adder_images/full_adder_arch.jpg)
+
 ## Archivo de diseño del full adder ##
