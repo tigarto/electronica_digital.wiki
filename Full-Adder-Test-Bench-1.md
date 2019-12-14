@@ -1,6 +1,7 @@
 # Full Adder #
 
 -- Pendiente: Ir metiendo los conceptos a la marcha: ejemplo wait y wait for.
+-- Hay un problema con los tiempos de la simulación
 
 ### Tabla de verdad ### 
 
