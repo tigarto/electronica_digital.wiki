@@ -152,6 +152,8 @@ gtkwave full_adder_tb1_results.vcd
 ```
 La forma de onda con los resultados se muestra a continuación:
 
+![ouput waveform test bench 1](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/full_adder_images/test_bench/fa_test_bench1.jpg)
+
 Como se puede ver en la figura anterior se probaron todas las posibles combinaciones de la entrada y al verificar con la tabla de verdad asociada al sumador completo los resultados coincidieron.
 
 | ci | x | y  | s |co |
