@@ -1,1 +1,1 @@
-1. [Test Bench explicado por pasos](Test-bench-explicado-por-pasos)
+[Test Bench explicado por pasos](Test-bench-explicado-por-pasos)
