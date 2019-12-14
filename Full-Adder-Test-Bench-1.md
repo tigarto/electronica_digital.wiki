@@ -1,5 +1,7 @@
 # Full Adder #
 
+-- Pendiente: Ir metiendo los conceptos a la marcha: ejemplo wait y wait for.
+
 ### Tabla de verdad ### 
 
 | ci | x | y  | s |co |
@@ -57,7 +59,7 @@ begin
 end data_flow;
 ```
 
-## Test bench del full adder##
+## Test bench del full adder ##
 
 A continuación se muestra el archivo VHDL asociado test bench: full_adder_tb1.vhd 
 
@@ -126,4 +128,39 @@ begin
 	end process stimulus;
 end behavior;
 ```
+El diagrama asociado al test bench anterior se muestra en la siguiente figura:
 
+![full_adder_tb1](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/full_adder_images/full_adder_tb1.jpg)
+
+## Simulación ##
+
+### Comandos aplicados ###
+A continuación se muestran los comandos asociados para simular el circuito digital anterior empleando ghdl:
+
+```bash
+ghdl -a --ieee=synopsys full_adder.vhd
+ghdl -a --ieee=synopsys full_adder_tb1.vhd
+ghdl -r --ieee=synopsys full_adder_tb1 --vcd=full_adder_tb1_results.vcd 
+```
+
+### Formas de onda a la salida ###
+
+Para ver la señal de salida se aplica el siguiente comando (una vez se hayan aplicado previamente los comandos anteriormente mostrados).
+
+```bash
+gtkwave full_adder_tb1_results.vcd 
+```
+La forma de onda con los resultados se muestra a continuación:
+
+Como se puede ver en la figura anterior se probaron todas las posibles combinaciones de la entrada y al verificar con la tabla de verdad asociada al sumador completo los resultados coincidieron.
+
+| ci | x | y  | s |co |
+| ----------- | ----------- |----------- |----------- |----------- |
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 0 | 0 |
+| 0 | 1 | 0 | 1 | 0 |
+| 0 | 1 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 1 | 0 |
+| 1 | 0 | 1 | 0 | 1 |
+| 1 | 1 | 0 | 0 | 1 |
+| 1 | 1 | 1 | 1 | 1 |
