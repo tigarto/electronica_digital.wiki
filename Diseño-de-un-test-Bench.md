@@ -51,7 +51,7 @@ Crear un test bench para probar el diseño (ejemplo 1) mostrado en el siguiente 
 
 * **Archivo de diseño**: first_system.vhd
 
-```
+```vhdl
 library ieee;
 use ieee.std_logic_1164.all;
 
