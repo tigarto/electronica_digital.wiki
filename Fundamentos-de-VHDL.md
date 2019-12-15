@@ -78,22 +78,13 @@ En este método (tambien conocido como **functional modeling**) la relación ent
 ```vhdl
 output <= function of inputs
 ```
-
 ### 2. Behavioral Modeling ###
 
-La representación del sistema se hace describiendo su comportamiento. Para este caso, palabras reservadas como sentencias condicionales y recursivas pueden ser usadas dentro de este modelo.
+La representación del sistema se hace describiendo su comportamiento. Para este caso, palabras reservadas como sentencias condicionales y recursivas pueden ser usadas dentro de este modelo. En behavioral modeling las instrucciones a ser ejecutadas deben ser activadas por una o varias señales para operar. La palabra clave **Process** para modelar este comportamiendo.
 
-(incompleto).
+Un **process** es una secuencia de instrucciones que se ejecuta secuencialmente cuando una o mas señales de la lista de sensibilidad cambia de valor. La sintaxis de un proceso se muestra a continuación:
 
-
-Behavioral Modeling
-
-
-In behavioral modeling, statement(s) to be executed should be triggered by a signal (or signals) to operate.
- The keyword process is used to indicate this triggering operation.
- Once the signal changes its state, the statement(s) is executed.
- Syntax for this representation becomes as follows.
-
+```vhdl
 process (sensitivity_list)
 -- process declarations
 begin
@@ -103,14 +94,37 @@ statement 2
 statement 3
 ...
 end process;
-
-
-
-
-
+```
 
 ### 3.  Estructural Modeling ###
 
+En el modelado estructural un sistema es representado en terminos de subsistemas interconectados por medio de señales, esto hace que este tipo de modelado sea similar a una descripción esquematica de un diseño pero implementada en modo texto en vez de en forma grafica. Este modelado es muy usado en diseños complejos donde el numero de modulos es masde uno.
+
+Como en los casos anteriores, las expresiones claves se hacen para lo siguiente:
+
+* **Declaración de un componente**: Muy similar a la entity, su sintaxis se muestra a continuación:
+
+```vhdl
+component system_name is
+port (port_name : port_mode port_type ;
+      port_name : port_mode port_type ;
+      port_name : port_mode port_type)
+end component;
+```
+* **Instanciación de un componente**: 
+
+```vhdl
+instance_label: component_name
+  generic map (generic_association_list)
+  port map (port_association_list);
+```
+
+
+
+
+
+
+*****
 
 
 ### Ejemplo 2 ###
@@ -261,3 +275,6 @@ begin
 
 end dataflow_model;
 ```
+
+## Referencias ##
+https://surf-vhdl.com/vhdl-syntax-web-course-surf-vhdl/vhdl-structural-modeling-style/
