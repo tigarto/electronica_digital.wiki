@@ -216,7 +216,7 @@ signal and_out, or_out : std_logic;
 
 La siguiente figura resalta en rojo las conexiones (señales) definidas como internas con sus respectivos nombres y la descripción estructural del sistema top (**fisrt_system**) a partir de los subsistemas (**or_module** y **and_module**)
 
-![first_ststem_arch_df](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/first_system_images/first_system_arch_df.jpg)
+![first_ststem_arch_df](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/first_system_images/first_system_arch.jpg)
 
 El correspondiente codigo VHDL es el siguiente:
 
