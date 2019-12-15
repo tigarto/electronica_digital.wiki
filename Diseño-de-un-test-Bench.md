@@ -126,6 +126,17 @@ begin
   ---------------------------------------------------------
   -- Clock process definitions
   ---------------------------------------------------------
+
+  ---- Signal Combinations to test 
+  
+  |---------------------|
+  | # | in_sig1 in_sig2 |
+  | 0 |   '0'     '0'   |
+  | 1 |   '0'     '1'   |
+  | 2 |   '1'     '1'   |
+  | 3 |   '1'     '1'   |
+  |---------------------|
+
   stimulus: process
   begin
     -- Asignacion manual de estimulos
@@ -142,7 +153,9 @@ begin
 end behavior;
 ```
 
+## Sobre la generación de señales ##
 
+Escribir aqui sobre el wait y sus variaciones...
 
 ## Diseño de un test bench ##
 A continuación se muestran los pasos basicos para realizar un test bench de manera general:
