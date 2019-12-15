@@ -123,7 +123,7 @@ instance_label: component_name
 
 Recuerde el circuito del ejemplo 1:
 
-![example](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/first_example.jpg)
+![example](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/first_system_images/first_system_gates.jpg)
 
 Haga la descripción empleando cada uno de los metodos de modelamiento anteriormente vistos.
 
