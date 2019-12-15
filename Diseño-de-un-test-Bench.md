@@ -10,17 +10,7 @@ Un testbench es un archivo compuesto de cinco partes como se muestra a continuac
 4. Entradas a la UUT.
 5. Despliegue de los resultados (por defecto se desfliegan como señales, sin embargo pueden ser desplegados tambien en consola o en archivos de texto). 
 
-ENTITY tb_name IS END tb_name;
-ARCHITECTURE tb_arch OF tb_name IS
-Component Declaration for the Unit Under Test (UUT)
-Input/Output Signal Declaration
-Clock period definitions
-BEGIN
-Instantiate the Unit Under Test (UUT)
-Clock process definitions
-Stimulus process
-END tb_arch;
-
+A continuación de muestra la sintaxis de un testbench tipico:
 
 ```vhdl
 ENTITY tb_name IS
@@ -28,22 +18,29 @@ ENTITY tb_name IS
 END tb_name;
 
 ARCHITECTURE tb_arch OF tb_name IS
-  -- Local signals and constants
+  ---------------------------------------------------------
+  -- Component Declaration for the Unit Under Test (UUT) --
+  ---------------------------------------------------------
   
-  COMPONENT TestComp --All Design Under Test component declarations
-    PORT ( 
-      --
-    );
-  END COMPONENT;
-  -----------------------------------------------------
-BEGIN
-  DUT:TestComp 
-    PORT MAP( -- Instantiations of DUTs
-    --   
-  );
+  ---------------------------------------------------------
+  -- Local signals declarations                          --
+  ---------------------------------------------------------
 
+  ---------------------------------------------------------
+  -- Constants declarations                              --
+  ---------------------------------------------------------
+
+  
+BEGIN
+  ---------------------------------------------------------
+  -- Instantiate the Unit Under Test (UUT)               --
+  ---------------------------------------------------------
+  
+  ---------------------------------------------------------
+  -- Clock process definitions
+  ---------------------------------------------------------
   testSequence: PROCESS
-    -- Input stimuli
+    -- Stimulus process
   END PROCESS;
 END behavioral;
 ```
@@ -58,25 +55,3 @@ A continuación se muestran los pasos basicos para realizar un test bench de man
 
 
 
-
-entity testbench_ent is
-
-end entity testbench_ent;
-
-architecture testbench_arch of testbench_ent is
-
-  signal declarations
-
-  component declarations
-
-begin
-
-  component instantiations
-
-  stimuli (test vectors)
-
-end architecture testbench_arch;
-
-Description
-
-Aclaremos lo anterior con un ejemplo.
