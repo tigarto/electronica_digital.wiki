@@ -169,4 +169,8 @@ https://allaboutfpga.com/vhdl-testbench-tutorial/
 https://vhdlguide.readthedocs.io/en/latest/index.html
 http://vhdl.renerta.com/mobile/index.html
 https://www.embeddedrelated.com/showarticle/89.php
+https://wavedrom.com/
+https://creately.com/lp/timing-diagram-software/
+https://pypi.org/project/wavedrom/
+https://wavedrom.com/editor.html
 
