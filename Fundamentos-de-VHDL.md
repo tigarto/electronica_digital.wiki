@@ -35,7 +35,7 @@ statement 3
 ...
 end architecture_name;
 ```
-### Ejemplo ###
+### Ejemplo 1 ###
 
 Empleando VHDL describa el siguiente circuito:
 
@@ -119,15 +119,7 @@ instance_label: component_name
   port map (port_association_list);
 ```
 
-
-
-
-
-
-*****
-
-
-### Ejemplo 2 ###
+### Ejemplo 2: Comprendiendo los diferentes estilos de modelado ###
 
 Recuerde el circuito del ejemplo 1:
 
@@ -158,7 +150,7 @@ begin
   out2 <= not in1;
 end dataflow_model;
 ```
-**2. Dataflow Modeling**:
+**2. Behavioral Modeling**:
 
 ```vhdl
 library ieee;
