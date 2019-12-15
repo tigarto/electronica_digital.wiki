@@ -129,7 +129,16 @@ Haga la descripción empleando cada uno de los metodos de modelamiento anteriorm
 
 **Solución**:
 
-**1. Dataflow Modeling**:
+La definición de puertos de entrada y salida del modulo dada la entidad se muestra en la siguiente figura:
+
+![first_system_entity](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/first_system_images/first_system_entity.jpg)
+
+
+**1. Dataflow Modeling**: La figura asociada a este modelo se muestra a continuación:
+
+![first_system_entity](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/first_system_images/first_system_arch_df.jpg)
+
+El condigo VHDL es el siguiente:
 
 ```vhdl
 library ieee;
@@ -145,8 +154,13 @@ port(
 end first_system;
 
 architecture dataflow_model of first_system is
+
+signal and_out, or_out : std_logic;
+
 begin
-  out1 <= (in1 and in2) xor (in1 or in2);
+  and_out <= in1 and in2;
+  or_out <= in1 or in2;
+  out1 <= and_out xor or_out;
   out2 <= not in1;
 end dataflow_model;
 ```
