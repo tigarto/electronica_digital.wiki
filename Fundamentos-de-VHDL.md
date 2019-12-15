@@ -39,7 +39,7 @@ end architecture_name;
 
 Empleando VHDL describa el siguiente circuito:
 
-![example](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/first_example.jpg)
+![example](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/first_system_images/first_system_gates.jpg)
 
 **Solución**: A continuación se muestra el archivo VHDL asociado al circuito:
 
