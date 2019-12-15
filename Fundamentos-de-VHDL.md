@@ -35,8 +35,7 @@ statement 3
 ...
 end architecture_name;
 ```
-
-### Ejemplo 1 ###
+### Ejemplo ###
 
 Empleando VHDL describa el siguiente circuito:
 
@@ -74,18 +73,45 @@ Existen 3 métodos para describir sistemas digitales. Esto son:
 Veamos con mas detalle cada uno de estos.
 
 ### 1. Dataflow Modeling ###
-En este método la relación entra la entrada y la salida es realizada por una funcion. La sintaxis en la representación de esta función es:
+En este método (tambien conocido como **functional modeling**) la relación entre los puertos de entrada y de salida es realizada por una funcion. La sintaxis se hace empleando el operador asignación tal y como se muestra a continuación:
 
 ```vhdl
 output <= function of inputs
 ```
+
 ### 2. Behavioral Modeling ###
 
 La representación del sistema se hace describiendo su comportamiento. Para este caso, palabras reservadas como sentencias condicionales y recursivas pueden ser usadas dentro de este modelo.
 
 (incompleto).
 
+
+Behavioral Modeling
+
+
+In behavioral modeling, statement(s) to be executed should be triggered by a signal (or signals) to operate.
+ The keyword process is used to indicate this triggering operation.
+ Once the signal changes its state, the statement(s) is executed.
+ Syntax for this representation becomes as follows.
+
+process (sensitivity_list)
+-- process declarations
+begin
+-- system description
+statement 1
+statement 2
+statement 3
+...
+end process;
+
+
+
+
+
+
 ### 3.  Estructural Modeling ###
+
+
 
 ### Ejemplo 2 ###
 
