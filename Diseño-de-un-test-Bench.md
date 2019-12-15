@@ -42,8 +42,18 @@ BEGIN
   testSequence: PROCESS
     -- Stimulus process
   END PROCESS;
-END behavioral;
+END tb_arch;
 ```
+
+### Ejemplo 3 ###
+
+Crear un test bench para probar el diseño (ejemplo 1) mostrado en el siguiente archivo vhdl.
+
+****
+
+```
+```
+
 
 ## Diseño de un test bench ##
 A continuación se muestran los pasos basicos para realizar un test bench de manera general:
