@@ -10,13 +10,24 @@ Un testbench es un archivo compuesto de cinco partes como se muestra a continuac
 4. Entradas a la UUT.
 5. Despliegue de los resultados (por defecto se desfliegan como señales, sin embargo pueden ser desplegados tambien en consola o en archivos de texto). 
 
+ENTITY tb_name IS END tb_name;
+ARCHITECTURE tb_arch OF tb_name IS
+Component Declaration for the Unit Under Test (UUT)
+Input/Output Signal Declaration
+Clock period definitions
+BEGIN
+Instantiate the Unit Under Test (UUT)
+Clock process definitions
+Stimulus process
+END tb_arch;
+
 
 ```vhdl
-ENTITY my_entity_tb IS
+ENTITY tb_name IS
   --TB entity has no ports
-END my_entity_tb;
+END tb_name;
 
-ARCHITECTURE behavioral OF tb IS
+ARCHITECTURE tb_arch OF tb_name IS
   -- Local signals and constants
   
   COMPONENT TestComp --All Design Under Test component declarations
@@ -43,5 +54,29 @@ A continuación se muestran los pasos basicos para realizar un test bench de man
 2. Incluir el diseño previamente hecho en una entidad sin puertos (test bench).
 3. Declarar las señales a las cuales irá conectadas cada uno de los puertos del diseño a evaluar.
 4. Asignar los estimulos de entrada al diseño por medio de las señales conectadas a los puertos de este.
+
+
+
+
+
+entity testbench_ent is
+
+end entity testbench_ent;
+
+architecture testbench_arch of testbench_ent is
+
+  signal declarations
+
+  component declarations
+
+begin
+
+  component instantiations
+
+  stimuli (test vectors)
+
+end architecture testbench_arch;
+
+Description
 
 Aclaremos lo anterior con un ejemplo.
