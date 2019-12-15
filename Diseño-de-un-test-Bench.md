@@ -49,10 +49,99 @@ END tb_arch;
 
 Crear un test bench para probar el diseño (ejemplo 1) mostrado en el siguiente archivo vhdl.
 
-****
+* **Archivo de diseño**: first_system.vhd
 
 ```
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity first_system is
+port(
+      in1 : in std_logic;
+      in2 : in std_logic;
+      out1 : out std_logic;
+      out2 : out std_logic
+    );
+end first_system;
+
+architecture dataflow_model of first_system is
+begin
+  out1 <= (in1 and in2) xor (in1 or in2);
+  out2 <= not in1;
+end dataflow_model;
 ```
+
+* **Archivo test bench**: first_system_tb.vhd
+
+```vhdl
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.std_logic_arith.all;
+use ieee.std_logic_unsigned.all;
+
+entity first_system_tb is
+end first_system_tb;
+
+architecture behavior of first_system_tb is
+
+---------------------------------------------------------
+-- Component Declaration for the Unit Under Test (UUT) --
+---------------------------------------------------------
+  
+component first_system is
+port(
+      in1 : in std_logic;
+      in2 : in std_logic;
+      out1 : out std_logic;
+      out2 : out std_logic
+    );
+end component;
+
+---------------------------------------------------------
+-- Local signals declarations                          --
+---------------------------------------------------------
+
+-- Señales que se conectaran a las entradas.
+signal in1_sig 	    : STD_LOGIC := '0';
+signal in2_sig 	    : STD_LOGIC := '0';
+
+-- Señales que se conectaran a las salidas.
+signal out1_sig     : STD_LOGIC;
+signal out2_sig     : STD_LOGIC;
+
+---------------------------------------------------------
+-- Constants declarations                              --
+---------------------------------------------------------
+constant T: time := 20 ns;
+
+begin
+  -- Agregando la unidad a testear y conectandola con las señales (previamente definidas)
+  DUT: first_system PORT MAP (
+         in1 => in1_sig,
+	 in2 => in2_sig,
+         out1 => out1_sig,
+	 out2 => out2_sig
+       );
+
+  ---------------------------------------------------------
+  -- Clock process definitions
+  ---------------------------------------------------------
+  stimulus: process
+  begin
+    -- Asignacion manual de estimulos
+    in1_sig <= '0'; in2_sig <= '0';	-- in1_sig,in2_sig = '0','0'
+    wait for T;                         -- 10 ns
+    in2_sig <= '1';	                -- in1_sig,in2_sig = '0','1'
+    wait for T;                         -- 20 ns
+    in1_sig <= '1'; in2_sig <= '0';     -- in1_sig,in2_sig = '1','0'
+    wait for T;                         -- 30 ns
+    in2_sig <= '1';	                -- in1_sig,in2_sig = '1','1'
+    wait for T;                         -- 40 ns
+    wait;
+  end process stimulus;
+end behavior;
+```
+
 
 
 ## Diseño de un test bench ##
