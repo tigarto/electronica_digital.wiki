@@ -189,7 +189,21 @@ begin
 end behavioral_model;
 ```
 
-**3. Estructural Modeling**:
+**3. Estructural Modeling**: Como se menciono previamente, en este modelo un sistema se construye a partir de varios subsistemas. Para el caso el sistema principal (top) es el modulo asociado a la entidad **first_system** tal y como se muestra en la siguiente figura:
+
+![first_system_entity](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/first_system_images/first_system_entity.jpg)
+
+Este modulo podemos decir que esta compuesto de dos subsistemas (muy sencillo en este caso); el subsitema **or_module** y el subsistema **and_module** cuyas entidades y arquitecturas se muestran a continuación:
+
+* **and_module**:
+
+![and_module_entity](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/first_system_images/and_entity.jpg)
+
+
+![and_module__arch](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/first_system_images/and_arch.jpg)
+
+
+* **or_module**:
 
 Para conectar los componentes entre sí se usan señales internas, siguiendo la siguiente sntaxis:
 
