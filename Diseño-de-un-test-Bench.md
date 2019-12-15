@@ -3,6 +3,14 @@ Es una entidad VHDL que aplica un estimulo (señales de entrada) para verificar 
 
 ## Estructura general de un test bench simple ##
 
+Un testbench es un archivo compuesto de cinco partes como se muestra a continuación:
+1. Declaraciones de la Entity y la architecture del testbench.
+2. Declaracion de puertos de entrada y salida (Input/output port declaration).
+3. Instanciación de la unidad bajo test (Instantiation of the unit under test (UUT)) tambien conocida como dta unit test (DUT).
+4. Entradas a la UUT.
+5. Despliegue de los resultados (por defecto se desfliegan como señales, sin embargo pueden ser desplegados tambien en consola o en archivos de texto). 
+
+
 ```vhdl
 ENTITY my_entity_tb IS
   --TB entity has no ports
