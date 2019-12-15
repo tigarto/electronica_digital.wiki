@@ -202,18 +202,23 @@ Este modulo podemos decir que esta compuesto de dos subsistemas (muy sencillo en
 
 ![and_module__arch](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/first_system_images/and_arch.jpg)
 
-
 * **or_module**:
+
+![or_module_entity](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/first_system_images/or_entity.jpg)
+
+![or_module__arch](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/first_system_images/or_arch.jpg)
 
 Para conectar los componentes entre sí se usan señales internas, siguiendo la siguiente sntaxis:
 
 ```vhdl
-xxxxx
+signal and_out, or_out : std_logic;
 ```
 
-La siguiente figura resalta en rojo las conexiones (señales) definidas como internas con sus respectivos nombres.
+La siguiente figura resalta en rojo las conexiones (señales) definidas como internas con sus respectivos nombres y la descripción estructural del sistema top (**fisrt_system**) a partir de los subsistemas (**or_module** y **and_module**)
 
-![structural_ejemplo](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/structural_example.jpg)
+![first_ststem_arch_df]https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/first_system_images/first_system_arch_df.jpg)
+
+El correspondiente codigo VHDL es el siguiente:
 
 ```vhdl
 ------------------ and_module -------------------
