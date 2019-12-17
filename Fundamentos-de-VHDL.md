@@ -95,6 +95,9 @@ statement 3
 ...
 end process;
 ```
+> #### Sentencia process - Concepto clave en el modelado comportamental (behabioral modeling) ####
+
+
 
 ### 3.  Estructural Modeling ###
 
@@ -188,6 +191,7 @@ begin
   end process;
 end behavioral_model;
 ```
+
 
 **3. Estructural Modeling**: Como se menciono previamente, en este modelo un sistema se construye a partir de varios subsistemas. Para el caso el sistema principal (top) es el modulo asociado a la entidad **first_system** tal y como se muestra en la siguiente figura:
 
