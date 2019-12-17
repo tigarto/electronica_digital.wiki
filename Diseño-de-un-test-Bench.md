@@ -157,6 +157,11 @@ end behavior;
 
 Escribir aqui sobre el wait y sus variaciones...
 
+
+
+
+---
+
 ## Diseño de un test bench ##
 A continuación se muestran los pasos basicos para realizar un test bench de manera general:
 1. Realizar el diseño en VHDL.
@@ -173,4 +178,6 @@ https://wavedrom.com/
 https://creately.com/lp/timing-diagram-software/
 https://pypi.org/project/wavedrom/
 https://wavedrom.com/editor.html
-
+https://www.matpic.com/esp/descargas/vhdl_beamer/Clase_3_Tipos%20de%20datos%20en%20VHDL.pdf
+https://lauri.xn--vsandi-pxa.com/hdl/ghdl.html
+http://www.iearobotics.com/personal/juan/publicaciones/art6/ghdl.pdf
