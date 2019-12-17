@@ -155,7 +155,39 @@ end behavior;
 
 ## Sobre la generación de señales ##
 
-Escribir aqui sobre el wait y sus variaciones...
+En este caso se da otro escenario de uso principal de un **process** que es para la generación de señales. Para el caso las instrucciones generadas para la definir los retardos son las diferentes variantes de la instrucción **wait**. Estas se muestran a continuación:
+
+* **Wait**:
+
+```
+WAIT;
+```
+En este caso, la señal mantendra su estado despues de la ultima instrucción de wait (hasta que culmine la simulación) tal y como se muestra en la siguiente figura:
+
+Ver figura
+
+* **Wait for**:
+
+```
+WAIT for TIEMPO;
+```
+
+En este caso, La señal se repetirá asi misma por siempre (hasta que culmine la simulación). La siguiente figura muestra esto:
+
+* **Wait after**:
+
+```
+WAIT after TIEMPO;
+```
+
+* **Wait until**:
+```
+WAIT until CONDICION;
+```
+
+Mediante los siguientes ejemplo analicemos el uso de las tres primeras.
+
+**Diferencia entre el wait y el wait for en el process**
 
 
 
