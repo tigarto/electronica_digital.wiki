@@ -166,6 +166,9 @@ En este caso, la señal mantendra su estado despues de la ultima instrucción de
 
 ![wait](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/images_tb/wait.jpg)
 
+La siguiente figura muestra el efecto de usar la instrucción **wait** dentro de un proceso:
+
+![wait_proceso](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/images_tb/process_wait.jpg)
 * **Wait for**:
 
 ```vhdl
@@ -176,6 +179,10 @@ En este caso, La señal se repetirá asi misma por siempre (hasta que culmine la
 
 
 ![wait_for](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/images_tb/wait_for.jpg)
+
+La siguiente figura muestra el efecto de usar solo la instrucción **wait** dentro de un proceso:
+
+![wait_for_proceso](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/images_tb/process_wait_for.jpg)
 
 * **Wait after**:
 
@@ -276,15 +283,6 @@ La forma de onda de la señal de salida se muestra a continuación:
 
 ![wf_tb3](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/images_tb/buffer2_tb3_wf.jpg)
 
-
-
-
-**Diferencia entre el wait y el wait for en el process**
-
-
-
-
----
 
 ## Diseño de un test bench ##
 A continuación se muestran los pasos basicos para realizar un test bench de manera general:
