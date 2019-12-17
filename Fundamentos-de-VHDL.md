@@ -95,9 +95,40 @@ statement 3
 ...
 end process;
 ```
-> #### Sentencia process - Concepto clave en el modelado comportamental (behabioral modeling) ####
+Por ejemplo, asumiendo que se declaro una entidad asociada a un mux de la siguiente manera:
 
+```vhdl
+entity mux_4to1 is
+  port( 
+     A, B, C, D : in STD_LOGIC;
+     S0, S1: in STD_LOGIC;
+     Z: out STD_LOGIC
+  );
+end mux_4to1;
+```
 
+El **process** que describe la logica sería:
+
+```vhdl
+architecture behavioral of mux_4to1 is
+begin
+process (A, B, C, D, S0, S1) is
+begin
+  if (S0 ='0' and S1 = '0') then
+      Z <= A;
+  elsif (S0 ='1' and S1 = '0') then
+      Z <= B;
+  elsif (S0 ='0' and S1 = '1') then
+      Z <= C;
+  else
+      Z <= D;
+  end if; 
+end process;
+end behavioral;
+```
+Así, cada vez que cambia alguna de las señales de la lista de sensibilidad (A, B, C, D, S0, S1) el proceso es llamado y cada una de las instrucciones que allí se encuentran son ejecutadas secuencialmente.
+
+Alternativamente, existe otro caso que permite la activación y suspencion de un proceso y es mediante el uso de la sentencia **wait**. Este escenario es muy común para definir las señales en entrada para los sistemas a probar en test bench (lo cual veremos mas adelante).
 
 ### 3.  Estructural Modeling ###
 
