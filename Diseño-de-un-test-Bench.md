@@ -159,33 +159,94 @@ En este caso se da otro escenario de uso principal de un **process** que es para
 
 * **Wait**:
 
-```
+```vhdl
 WAIT;
 ```
 En este caso, la señal mantendra su estado despues de la ultima instrucción de wait (hasta que culmine la simulación) tal y como se muestra en la siguiente figura:
 
-Ver figura
+![wait](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/images_tb/wait.jpg)
 
 * **Wait for**:
 
-```
+```vhdl
 WAIT for TIEMPO;
 ```
 
 En este caso, La señal se repetirá asi misma por siempre (hasta que culmine la simulación). La siguiente figura muestra esto:
 
+
+![wait_for](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/images_tb/wait_for.jpg)
+
 * **Wait after**:
 
-```
+```vhdl
 WAIT after TIEMPO;
 ```
 
 * **Wait until**:
-```
+
+```vhdl
 WAIT until CONDICION;
 ```
 
 Mediante los siguientes ejemplo analicemos el uso de las tres primeras.
+
+### Ejemplos ###
+
+1. Empleando **wait for** crear una señal periodica con igual duración en el tiempo en alto y en bajo tal y como se muestra en la siguiente figura.
+
+!(wf_50%)[https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/images_tb/wait1.jpg]
+
+El periodo de la señal será de T = 40ns.
+
+A continuación se muestra el fragmento de código empleado para esto. Se selecciono un tiempo total de simulación de 200ns.
+
+```vhdl
+  # codigo ...
+  # ...
+  constant semiT: time := 20 ns;
+  # codigo ...
+  # ...
+  stimulus: process
+    begin
+        x <= not x;	    -- Simple 50 % duty cycle clock
+        wait for semiT;
+    end process stimulus;
+  # ...
+  # ...
+```
+
+La forma de onda para la señal de salida se muestra a continuación:
+
+![wf1](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/images_tb/buffer_tb1_wf.jpg)
+
+2. Empleando **wait for** que tenga la siguiente forma:
+
+!(wf_T1_T2)[https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/images_tb/wait2.jpg]
+
+Para el caso dado, defina T1 = 10ns y T2 = 30ns. Tome el tiempo final de simulación de 200 ns.
+
+A continuación se muestra el codigo para tal fin:
+
+```vhdl
+  # codigo ...
+  # ...
+  constant T1: time := 10 ns;
+  constant T2: time := 30 ns;
+  # codigo ...
+  # ...
+  stimulus: process
+    begin
+        x <= '1'; wait for T1;    -- x high for T1 ns
+        x <= '0'; wait for T2;    -- x low for T2 ns
+    end process stimulus;
+  # ...
+  # ...
+```
+
+La forma de onda de la señal de salida se muestra a continuación:
+
+![wf_tb2](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/images_tb/buffer2_tb2_wf.jpg)
 
 **Diferencia entre el wait y el wait for en el process**
 
