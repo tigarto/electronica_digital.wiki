@@ -195,7 +195,7 @@ Mediante los siguientes ejemplo analicemos el uso de las tres primeras.
 
 1. Empleando **wait for** crear una señal periodica con igual duración en el tiempo en alto y en bajo tal y como se muestra en la siguiente figura.
 
-!(wf_50%)[https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/images_tb/wait1.jpg]
+![wf_50%](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/images_tb/wait1.jpg)
 
 El periodo de la señal será de T = 40ns.
 
@@ -218,11 +218,11 @@ A continuación se muestra el fragmento de código empleado para esto. Se selecc
 
 La forma de onda para la señal de salida se muestra a continuación:
 
-![wf1](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/images_tb/buffer_tb1_wf.jpg)
+![wf_tb1](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/images_tb/buffer_tb1_wf.jpg)
 
 2. Empleando **wait for** que tenga la siguiente forma:
 
-!(wf_T1_T2)[https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/images_tb/wait2.jpg]
+![wf_T1_T2](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/images_tb/wait2.jpg)
 
 Para el caso dado, defina T1 = 10ns y T2 = 30ns. Tome el tiempo final de simulación de 200 ns.
 
@@ -248,6 +248,37 @@ La forma de onda de la señal de salida se muestra a continuación:
 
 ![wf_tb2](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/images_tb/buffer2_tb2_wf.jpg)
 
+2. Empleando **wait after** que tenga la siguiente forma:
+
+![wf_T1_T2](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/images_tb/wait2.jpg)
+
+Para el caso dado, defina T1 = 10ns y T2 = 30ns. Tome el tiempo final de simulación de 200 ns.
+
+A continuación se muestra el codigo para tal fin:
+
+```vhdl
+  # codigo ...
+  # ...
+  signal x : std_logic := '1';   -- Se inicializo en '1' para llevar la entrada a un estado conocido    
+  signal y : std_logic;     
+  # codigo ...
+  # ...
+  stimulus: process
+    begin
+        x <= '0' after T1, '1' after T1 + T2;    -- Alternate format for x waveform
+        wait for T1 + T2;                        
+    end process stimulus;
+  # ...
+  # ...
+```
+
+La forma de onda de la señal de salida se muestra a continuación:
+
+![wf_tb3](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/images_tb/buffer2_tb3_wf.jpg)
+
+
+
+
 **Diferencia entre el wait y el wait for en el process**
 
 
@@ -263,14 +294,14 @@ A continuación se muestran los pasos basicos para realizar un test bench de man
 4. Asignar los estimulos de entrada al diseño por medio de las señales conectadas a los puertos de este.
 
 ## Referencias ##
-https://allaboutfpga.com/vhdl-testbench-tutorial/
-https://vhdlguide.readthedocs.io/en/latest/index.html
-http://vhdl.renerta.com/mobile/index.html
-https://www.embeddedrelated.com/showarticle/89.php
-https://wavedrom.com/
-https://creately.com/lp/timing-diagram-software/
-https://pypi.org/project/wavedrom/
-https://wavedrom.com/editor.html
-https://www.matpic.com/esp/descargas/vhdl_beamer/Clase_3_Tipos%20de%20datos%20en%20VHDL.pdf
-https://lauri.xn--vsandi-pxa.com/hdl/ghdl.html
-http://www.iearobotics.com/personal/juan/publicaciones/art6/ghdl.pdf
+* https://allaboutfpga.com/vhdl-testbench-tutorial/
+* https://vhdlguide.readthedocs.io/en/latest/index.html
+* http://vhdl.renerta.com/mobile/index.html
+* https://www.embeddedrelated.com/showarticle/89.php
+* https://wavedrom.com/
+* https://creately.com/lp/timing-diagram-software/
+* https://pypi.org/project/wavedrom/
+* https://wavedrom.com/editor.html
+* https://www.matpic.com/esp/descargas/vhdl_beamer/Clase_3_Tipos%20de%20datos%20en%20VHDL.pdf
+* https://lauri.xn--vsandi-pxa.com/hdl/ghdl.html
+* http://www.iearobotics.com/personal/juan/publicaciones/art6/ghdl.pdf
