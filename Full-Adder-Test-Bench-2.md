@@ -1,3 +1,6 @@
+Generating selected values of one input --
+Asignacion manual --
+
 ### Tabla de verdad ### 
 
 | ci | x | y  | s |co |
