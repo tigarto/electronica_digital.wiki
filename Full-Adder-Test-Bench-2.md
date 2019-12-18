@@ -135,7 +135,7 @@ end behavior;
 ```
 El diagrama asociado al test bench anterior se muestra en la siguiente figura:
 
-![full_adder_tb1](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/full_adder_images/full_adder_tb1.jpg)
+![full_adder_tb1](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/full_adder_images/full_adder_tb2.jpg)
 
 ## Simulación ##
 
@@ -157,7 +157,7 @@ gtkwave full_adder_tb1_results.vcd
 ```
 La forma de onda con los resultados se muestra a continuación:
 
-![ouput waveform test bench 1](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/full_adder_images/test_bench/fa_test_bench1.jpg)
+![ouput waveform test bench 1](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/full_adder_images/test_bench/fa_test_bench2.jpg)
 
 Como se puede ver en la figura anterior se probaron todas las posibles combinaciones de la entrada y al verificar con la tabla de verdad asociada al sumador completo los resultados coincidieron.
 
