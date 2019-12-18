@@ -57,7 +57,7 @@ end data_flow;
 
 ## Test bench del full adder ##
 
-A continuación se muestra el archivo VHDL asociado test bench: full_adder_tb1.vhd 
+A continuación se muestra el archivo VHDL asociado test bench: full_adder_tb2.vhd 
 
 ```vhd
 library IEEE;
@@ -65,44 +65,33 @@ use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.STD_LOGIC_ARITH.ALL;
 use IEEE.STD_LOGIC_UNSIGNED.ALL;
 
--- Entity definition --
-Entity full_adder_tb1 Is
-end full_adder_tb1;
+Entity full_adder_tb2 Is
+end full_adder_tb2;
 
--- Architecture definition --
-Architecture behavior of full_adder_tb1 Is
--- Component Declarations --
-Component full_adder
-	port (
-          x : in STD_LOGIC;
-          y : in STD_LOGIC;
-          ci : in STD_LOGIC;
-          s : out STD_LOGIC;
-          co: out STD_LOGIC
-        );
-	end Component;
-	
--- Constants Declarations --
-constant PERIOD: time := 10 ns;
-	
--- Signal Declarations --
-
--- Signals to connect to DUT's inputs.
-Signal x_sig 	: STD_LOGIC := '0';
-Signal y_sig 	: STD_LOGIC := '0';
-Signal ci_sig  : STD_LOGIC := '0';
--- Signals to connect to DUT's outputs.
-Signal co_sig : STD_LOGIC;
-Signal s_sig	: STD_LOGIC;
+Architecture behavior of full_adder_tb2 Is
+   Component full_adder
+     port (
+       x : in STD_LOGIC;
+       y : in STD_LOGIC;
+       ci : in STD_LOGIC;
+       s : out STD_LOGIC;
+       co: out STD_LOGIC
+     );
+    end Component;
+    
+    -- test_vector: ci,x,y
+	Signal test_vector : STD_LOGIC_VECTOR(2 DOWNTO 0) := "000";  
+    
+	Signal co_sig : STD_LOGIC;
+	Signal s_sig	: STD_LOGIC;
 	
 begin
-  -- DUT: Data unit test --
-  DUT:  full_adder PORT MAP (
-          x => x_sig,
-          y => y_sig,
-	  ci => ci_sig,
-	  co => co_sig,
-	  s => s_sig
+	DUT:  full_adder PORT MAP (
+        x => test_vector(1),
+		y => test_vector(0),
+		ci => test_vector(2),
+		co => co_sig,
+		s => s_sig
 	);
 
    --------------------------|
@@ -118,31 +107,30 @@ begin
    -- 6 |   '1'   '1'   '0'  |
    -- 7 |   '1'   '1'   '1'  |
    --------------------------|
+   
+    stimulus: process
+    -- Simple Testbench: Asignacion manual de estimulos
+	constant PERIOD: time := 10 ns;
 
-  -- Stimulus to apply to check the full_adder --
-  
-  stimulus: process
-  -- Simple Testbench: Manual Stimulus Assignment
 	begin
-	  -- Chech the combinations of inputs (ci,x,y)
-	  ci_sig <= '0'; x_sig <= '0'; y_sig <= '0';                       -- (10 ns: ci,x,y <= "000")
-	  wait for PERIOD; 
-	  y_sig <= '1';                                                    -- (20 ns: ci,x,y <= "001")
-	  wait for PERIOD; 
-	  x_sig <= '1'; y_sig <= '0';                                      -- (30 ns: ci,x,y <= "010")
-	  wait for PERIOD; 
-	  y_sig <= '1';                                                    -- (40 ns: ci,x,y <= "011")
-	  wait for PERIOD;
-	  ci_sig <= '1'; x_sig <= '0'; y_sig <= '0';                       -- (50 ns: ci,x,y <= "100")
-	  wait for PERIOD;
-	  y_sig <= '1';                                                    -- (60 ns: ci,x,y <= "101")
-	  wait for PERIOD;
-	  x_sig <= '1'; y_sig <= '0';                                      -- (70 ns: ci,x,y <= "110")
-	  wait for PERIOD; 
-	  y_sig <= '1';                                                    -- (80 ns: ci,x,y <= "111")
-	  wait for PERIOD; 
-	  wait;
-  end process stimulus;
+        test_vector <= "000";      -- (0 ns: ci,x,y <= "000")
+        wait for PERIOD;           
+        test_vector <= "001";      -- (10 ns: ci,x,y <= "001")
+        wait for PERIOD;           
+        test_vector <= "010";      -- (20 ns: ci,x,y <= "010")
+        wait for PERIOD;           
+        test_vector <= "011";      -- (30 ns: ci,x,y <= "011")
+        wait for PERIOD;           
+        test_vector <= "100";      -- (40 ns: ci,x,y <= "100")
+        wait for PERIOD;           
+        test_vector <= "101";      -- (50 ns: ci,x,y <= "101")
+        wait for PERIOD;           
+        test_vector <= "110";      -- (60 ns: ci,x,y <= "110")
+        wait for PERIOD;           
+        test_vector <= "111";      -- (70 ns: ci,x,y <= "111")
+        wait for PERIOD;           -- (80 ns)
+	wait;
+	end process stimulus;
 end behavior;
 ```
 El diagrama asociado al test bench anterior se muestra en la siguiente figura:
