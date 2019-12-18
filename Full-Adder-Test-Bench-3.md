@@ -153,7 +153,7 @@ end behavior;
 ```
 El diagrama asociado al test bench anterior se muestra en la siguiente figura:
 
-![full_adder_tb3](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/full_adder_images/full_adder_tb3.jpg)
+![full_adder_tb3](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/full_adder_images/full_adder_tb3_2.jpg)
 
 ## Simulación ##
 
