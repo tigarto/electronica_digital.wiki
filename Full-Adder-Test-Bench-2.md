@@ -147,8 +147,8 @@ A continuación se muestran los comandos asociados para simular el circuito digi
 
 ```bash
 ghdl -a --ieee=synopsys full_adder.vhd
-ghdl -a --ieee=synopsys full_adder_tb1.vhd
-ghdl -r --ieee=synopsys full_adder_tb1 --vcd=full_adder_tb1_results.vcd 
+ghdl -a --ieee=synopsys full_adder_tb2.vhd
+ghdl -r --ieee=synopsys full_adder_tb2 --vcd=full_adder_tb2_results.vcd 
 ```
 
 ### Formas de onda a la salida ###
@@ -156,7 +156,7 @@ ghdl -r --ieee=synopsys full_adder_tb1 --vcd=full_adder_tb1_results.vcd
 Para ver la señal de salida se aplica el siguiente comando (una vez se hayan aplicado previamente los comandos anteriormente mostrados).
 
 ```bash
-gtkwave full_adder_tb1_results.vcd 
+gtkwave full_adder_tb2_results.vcd 
 ```
 La forma de onda con los resultados se muestra a continuación:
 
