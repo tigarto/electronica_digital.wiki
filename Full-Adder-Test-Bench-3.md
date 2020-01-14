@@ -8,20 +8,26 @@ Hace uso de un contador para generar la secuencia de test
 
 Different ways of performing the same operation
 
+```vhdl
 signal count: std_logic_vector(7 downto 0);
-
+```
 
 You can use:
 
+```vhdl
 count <= count + "00000001";
-
+```
 or
 
+```vhdl
 count <= count + 1;
+```
 
 or
 
-count <= count + ‘1’;
+```vhdl
+count <= count + '1';
+```
 ---
 
 
