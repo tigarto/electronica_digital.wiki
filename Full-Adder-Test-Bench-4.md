@@ -1,4 +1,45 @@
-Generating selected values of one input --
+# En construcción...
+
+## Nota
+1. Poner informacion y un ejemplo sobre los vectores
+2. Poner informacion y un ejemplo sbre los records
+
+**Records -- lo que va**
+
+Genero un ARREGLO de VECTORES con valores para las entradas (opcionalmente para las salidas también). Para tal fin se declara un dato tipo record (similar a una estructura en lenguaje C). A continuación se muestra la sintaxis asociada (tomada del siguiente [enlace](http://www.vhdl.renerta.com/mobile/source/vhd00055.htm)):
+
+```vhdl
+type record_type_name is record
+    element_name : element type;
+    element_name : element type;
+    ...
+end record record_type_name;
+```
+
+Aterrizando esto con un ejemplo:
+
+1. Crear un dato tipo birthday cuyos miembros sean day (entero de 0 a 31) y month (mes).
+
+* **Solución**:
+
+```vhdl
+TYPE birthday IS RECORD
+  day: INTEGER RANGE 1 TO 31;
+  month: month_name;
+END RECORD;
+```
+
+**Para nuestro caso particular**
+
+Pasos:
+
+1. Genero un ARREGLO de VECTORES con valores para las entradas (opcional para las salidas también).
+
+
+
+
+
+
 
 Empleando ciclos --
 Bucle
