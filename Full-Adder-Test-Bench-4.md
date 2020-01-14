@@ -33,7 +33,50 @@ END RECORD;
 
 Pasos:
 
-1. Genero un ARREGLO de VECTORES con valores para las entradas (opcional para las salidas también).
+
+Como vamos a trabajar con un sumador...
+
+
+1. Genero un ARREGLO de VECTORES con valores para las entradas (opcional para las salidas también). Para el caso del ejemplo tenemos el siguiente record tipo **test_vector**
+
+```vhdl
+type test_vector is record
+  ci   :  STD_LOGIC;
+  x    :  STD_LOGIC;
+  y    :  STD_LOGIC;
+    end record;
+```
+
+El vector asociado al record tipo test_vector con sus 3 respectivos campos de entrada (**ci**, acarreo de entrada; **x**, bit del sumando 1 y **y**, bit del sumando 2) se muestra a continuación.
+
+![record_input_full_adder](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/full_adder_images/record_full_adder.png)
+
+2. Se declara un array asociado al **tipo** de vectores de test (**test_vector** para el caso). Para este ejemplo empleo la siguiente instrucción.
+
+```vhdl
+TYPE test_vector_array is ARRAY (natural range <>) OF test_vector;
+```
+
+3. Declaración y llenado de un arreglo constante con los valores de prueba:
+
+```vhdl
+constant test_vectors : test_vector_array := (
+  (ci => '0', x => '0', y => '0'), -- or ('0','0', '0')
+  (ci => '0', x => '0', y => '1'),
+  (ci => '0', x => '1', y => '0'),
+  (ci => '0', x => '1', y => '1'),
+  (ci => '1', x => '0', y => '0'),
+  (ci => '1', x => '0', y => '1'),
+  (ci => '1', x => '1', y => '0'),
+  (ci => '1', x => '1', y => '1')
+);
+```
+
+A continuación se muestra el esquema asociado con los vectores de prueba. Notese que los valores con los cuales este se lleno estaban a las diferentes combinaciones de las entradas. 
+
+![record_input_full_adder](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/full_adder_images/test_vector_full_adder.png)
+
+
 
 
 
