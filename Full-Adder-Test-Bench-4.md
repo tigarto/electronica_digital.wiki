@@ -110,34 +110,6 @@ end process stimulus;
 
 
 
-Empleando ciclos --
-Bucle
-
-Hace uso de un contador para generar la secuencia de test
-
-
-Different ways of performing the same operation
-
-```vhdl
-signal count: std_logic_vector(7 downto 0);
-```
-
-You can use:
-
-```vhdl
-count <= count + "00000001";
-```
-or
-
-```vhdl
-count <= count + 1;
-```
-
-or
-
-```vhdl
-count <= count + '1';
-```
 ---
 
 
@@ -201,20 +173,25 @@ end data_flow;
 
 ## Test bench del full adder ##
 
-A continuación se muestra el archivo VHDL asociado test bench: full_adder_tb3.vhd 
+A continuación se muestra el archivo VHDL asociado test bench: full_adder_tb4.vhd 
 
 ```vhd
+--------------------------------------------
+-- Module Name: fulladder_tb
+--------------------------------------------
+
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.STD_LOGIC_ARITH.ALL;
 use IEEE.STD_LOGIC_UNSIGNED.ALL;
 
-Entity full_adder_tb3 Is
-end full_adder_tb3;
+Entity full_adder_tb4 Is
+end full_adder_tb4;
 
-Architecture behavior of full_adder_tb3 Is
-    Component full_adder
-      port (
+Architecture behavior of full_adder_tb4 Is
+
+	Component full_adder
+	port (
        x : in STD_LOGIC;
        y : in STD_LOGIC;
        ci : in STD_LOGIC;
@@ -222,54 +199,78 @@ Architecture behavior of full_adder_tb3 Is
        co: out STD_LOGIC
       );
     end Component;
+
+
+    Signal x_sig : STD_LOGIC;
+    Signal y_sig	: STD_LOGIC;
+    Signal ci_sig : STD_LOGIC;
+    Signal co_sig : STD_LOGIC;
+    Signal s_sig	: STD_LOGIC;
+
+    -- declare record type
+    type test_vector is record
+      ci   :  STD_LOGIC;
+      x   :  STD_LOGIC;
+      y   :  STD_LOGIC;
+    end record;
+
     
-    -- test_vector: ci,x,y
-	Signal test_vector : STD_LOGIC_VECTOR(2 DOWNTO 0) := "000";  
-    
-	Signal co_sig : STD_LOGIC;
-	Signal s_sig	: STD_LOGIC;
-	
-begin
+    TYPE test_vector_array is ARRAY (natural range <>) OF test_vector;
+
+    --------------------------|
+    --   |-   signal names   -| 
+    --------------------------|
+    -- # | ci_sig x_sig y_sig |
+    -- 0 |   '0'   '0'   '0'  |
+    -- 1 |   '0'   '0'   '1'  |
+    -- 2 |   '0'   '1'   '0'  |
+    -- 3 |   '0'   '1'   '1'  |
+    -- 4 |   '1'   '0'   '0'  |
+    -- 5 |   '1'   '0'   '1'  |
+    -- 6 |   '1'   '1'   '0'  |
+    -- 7 |   '1'   '1'   '1'  |
+    --------------------------|
+
+    --­­ Declaración y llenado un arreglo constante de valores.
+    constant test_vectors : test_vector_array := (
+      (ci => '0', x => '0', y => '0'), -- or ('0','0', '0')
+      (ci => '0', x => '0', y => '1'),
+      (ci => '0', x => '1', y => '0'),
+      (ci => '0', x => '1', y => '1'),
+      (ci => '1', x => '0', y => '0'),
+      (ci => '1', x => '0', y => '1'),
+      (ci => '1', x => '1', y => '0'),
+      (ci => '1', x => '1', y => '1')
+    );
+
+    begin
 	DUT:  full_adder PORT MAP (
-        x => test_vector(1),
-		y => test_vector(0),
-		ci => test_vector(2),
+        x => x_sig,
+		y => y_sig,
+		ci => ci_sig,
 		co => co_sig,
 		s => s_sig
 	);
-    
-   --------------------------|
-   --   |-   signal names   -| 
-   --------------------------|
-   -- # | ci_sig x_sig y_sig |
-   -- 0 |   '0'   '0'   '0'  |
-   -- 1 |   '0'   '0'   '1'  |
-   -- 2 |   '0'   '1'   '0'  |
-   -- 3 |   '0'   '1'   '1'  |
-   -- 4 |   '1'   '0'   '0'  |
-   -- 5 |   '1'   '0'   '1'  |
-   -- 6 |   '1'   '1'   '0'  |
-   -- 7 |   '1'   '1'   '1'  |
-   --------------------------|
-
+		 
     stimulus: process
-    -- Simple Testbench: Asignacion de estimulos empleando un bucle
+    -- Simple Testbench: Asignacion manual de estimulos
 	constant PERIOD: time := 10 ns;
 
 	begin
-        for i in 0 to 7 loop
+        for i in test_vectors'range loop
             wait for PERIOD;  
-            test_vector <= test_vector + 1; -- test_vector <= test_vector + "001"
-                                            -- test_vector <= test_vector + '1'
+            x_sig <= test_vectors(i).x;       
+            y_sig <= test_vectors(i).y;       
+            ci_sig <= test_vectors(i).ci;                                                  
         end loop;           
-		wait for PERIOD;		             
+		wait for 2*PERIOD;		             -- (100 ns) 
 		wait;
 	end process stimulus;
 end behavior;
 ```
 El diagrama asociado al test bench anterior se muestra en la siguiente figura:
 
-![full_adder_tb3](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/full_adder_images/full_adder_tb3_2.jpg)
+![full_adder_tb4](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/full_adder_images/full_adder_tb4_2.jpg)
 
 ## Simulación ##
 
@@ -278,8 +279,8 @@ A continuación se muestran los comandos asociados para simular el circuito digi
 
 ```bash
 ghdl -a --ieee=synopsys full_adder.vhd
-ghdl -a --ieee=synopsys full_adder_tb3.vhd
-ghdl -r --ieee=synopsys full_adder_tb3 --vcd=full_adder_tb3_results.vcd 
+ghdl -a --ieee=synopsys full_adder_tb4.vhd
+ghdl -r --ieee=synopsys full_adder_tb4 --vcd=full_adder_tb4_results.vcd 
 ```
 
 ### Formas de onda a la salida ###
