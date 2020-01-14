@@ -31,11 +31,14 @@ END RECORD;
 
 **Para nuestro caso particular**
 
-Pasos:
+
 
 
 Como vamos a trabajar con un sumador...
 
+**Parte 1 - Definición de los vectores de prueba**
+
+Pasos:
 
 1. Genero un ARREGLO de VECTORES con valores para las entradas (opcional para las salidas también). Para el caso del ejemplo tenemos el siguiente record tipo **test_vector**
 
@@ -75,6 +78,29 @@ constant test_vectors : test_vector_array := (
 A continuación se muestra el esquema asociado con los vectores de prueba. Notese que los valores con los cuales este se lleno estaban a las diferentes combinaciones de las entradas. 
 
 ![record_input_full_adder](https://github.com/tigarto/electronica_digital/blob/master/imagenes/fundamentos_vhdl/full_adder_images/test_vector_full_adder.png)
+
+
+**Parte 2 - Empleo de los vectores de prueba en el test bench**
+
+El empleo de los vectores de prueba de llevan a cabo en el proceso asociado a la aplicación de los estimulos. Esto se hace recorriendo en un **for in loop** el arreglo para obtener sus valores y asignarlos a la DUT. A continuación se muestran el fragmento de codigo vhdl para este caso especifico:
+
+```vhdl
+stimulus: process
+-- Simple Testbench: Asignacion manual de estimulos
+constant PERIOD: time := 10 ns;
+
+begin
+  for i in test_vectors'range loop
+    wait for PERIOD;  
+    x_sig <= test_vectors(i).x;       
+    y_sig <= test_vectors(i).y;       
+    ci_sig <= test_vectors(i).ci;                                                  
+  end loop;           
+  wait for 2*PERIOD;		             -- (100 ns) 
+  wait;
+end process stimulus;
+```
+
 
 
 
